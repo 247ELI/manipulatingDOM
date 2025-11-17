@@ -39,17 +39,15 @@ toggleBgBtn.addEventListener("click", () => {
 
 // 5. Increase title size
 increaseTitleBtn.addEventListener("click", () => {
-  // get current size, default to 24 if not set
   const current = window.getComputedStyle(title).fontSize;
-  const px = parseFloat(current) || 24;
+  const px = parseFloat(current);
   title.style.fontSize = (px + 4) + "px";
 });
 
 // 6. Decrease title size
 decreaseTitleBtn.addEventListener("click", () => {
   const current = window.getComputedStyle(title).fontSize;
-  const px = parseFloat(current) || 24;
-  // don't let it go below 12px
+  const px = parseFloat(current);
   const next = Math.max(12, px - 4);
   title.style.fontSize = next + "px";
 });
@@ -68,14 +66,14 @@ removeParaBtn.addEventListener("click", () => {
   }
 });
 
-// 9. Change title color (cycles between two colors)
+// 9. Change title color
 let titleIsBlue = false;
 changeTitleColorBtn.addEventListener("click", () => {
   title.style.color = titleIsBlue ? "black" : "blue";
   titleIsBlue = !titleIsBlue;
 });
 
-// 10. Change info text color (toggles purple/black)
+// 10. Change info text color
 let infoIsPurple = false;
 changeInfoColorBtn.addEventListener("click", () => {
   info.style.color = infoIsPurple ? "black" : "purple";
